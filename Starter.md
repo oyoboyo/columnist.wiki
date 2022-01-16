@@ -127,19 +127,19 @@ import Head from "next/head";
 import { Page, Section, Article } from "src/components";
 
 export default function ExamplePage({doc}) {
-	return (
-	<Page header="bar" >
+  return (
+    <Page header="bar" >
       <Head>
         <title>{doc.title}</title>
         <meta name="description" content={doc.title} />
         <meta property="og:title" content={doc.title} />
         <meta property="og:description" content={doc.summary} />
       </Head>
-			<Section name="article-detail" style="column">
-				<Article content={doc} style="detail"/>
-			</Section>
-	</Page>
-	)
+      <Section name="article-detail" style="column">
+        <Article content={doc} style="detail"/>
+      </Section>
+    </Page>
+  )
 }
 
 {/* getStaticPaths, getStaticProps... */}
