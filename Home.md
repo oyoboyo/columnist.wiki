@@ -4,14 +4,6 @@ Columnist is an open source Next.js starter for self-publishing.
 
 Far from just another blog starter, Columnist was designed for **creators. Building on the exceptional DX of Next.js, the starter offers scalability and ease of use for writers and their readers.
 
-# Index
-
-- [Starter](https://www.notion.so/Starter-3202504417f544029f0939f629c7b309)
-- [Core](https://www.notion.so/Core-fc574dc9a504454f874fb00249192c0b)
-- [Themes](https://www.notion.so/Themes-8c5938b572d142dda410f3c5a522ce9b)
-
-[Workspace](https://www.notion.so/Workspace-11d9058de53a4b409a9ec8fb6b7b8a8c)
-
 # Getting started
 
 Getting started is simple:
@@ -77,19 +69,16 @@ Columnist features are broken out into a few packages to help keep repositories 
 
 ## Starter
 
-Columnist Starters are designed to abstact away development (to let creators focus on content). 
+Columnist Starters are designed to abstract away development (to let creators focus on content). 
 
 In a starter you’ll find:
 
 - **Content:** sample ****content as example to get you started can be found in the `content` folder
 - **Pages:** a home page, and Next.js catch all route have been provided in `src/pages`
-- **Components** at `src/components` (components can be added, or overidden from theme)
+- **Components** at `src/components` (components can be added, or overridden from theme)
 - **Styles** at `src/styles` to be customized or extended
 
-<aside>
-👉 **Note:** This is the first starter but there will be others with different themes, and features — stay tuned.
-
-</aside>
+**Note:** This is the first starter but there will be others with different themes, and features — stay tuned.
 
 ## Core
 
@@ -103,6 +92,6 @@ Core Columnist functions have been packaged `@columnist/core` to include:
 
 Meanwhile components and styles are packaged in themes:
 
-- Seperate packages e.g., `@columnist/bootstrap`
+- Separate packages e.g., `@columnist/bootstrap`
 - defined by a style framework e.g., Bootstrap
 - and including the default components
