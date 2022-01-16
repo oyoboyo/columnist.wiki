@@ -1,7 +1,3 @@
-Columnist is an open source Next.js starter for self-publishing. 
-
-Far from just another blog starter, Columnist was designed for **creators. Building on the exceptional DX of Next.js, the starter offers scalability and ease of use for writers and their readers.
-
 # Getting started
 
 Getting started is simple:
@@ -33,8 +29,6 @@ Make the site your own:
 - Edit `columnist.config.js` to configure features e.g., brand, menu, social, etc.
 - Edit `src/styles/custom.scss` to customize style, e.g., type, colors, etc.
 
-[Learn more](https://www.notion.so/Starter-3202504417f544029f0939f629c7b309)
-
 ## Create content
 
 Populate `content` with files and folders to publish pages, articles and collections:
@@ -43,8 +37,6 @@ Populate `content` with files and folders to publish pages, articles and collect
 - Organize content in collection by adding files to a folder e.g., `content/articles`
 - Use folders to build structure; add front matter to add detail
 - See your content live on your local Columnist site
-
-[Learn more](https://www.notion.so/Starter-3202504417f544029f0939f629c7b309)
 
 ## Go live
 
@@ -67,13 +59,13 @@ Columnist features are broken out into a few packages to help keep repositories 
 
 ## Starter
 
-Columnist Starters are designed to abstract away development (to let creators focus on content). 
+Columnist Starters are designed to abstact away development (to let creators focus on content). 
 
 In a starter you’ll find:
 
 - **Content:** sample ****content as example to get you started can be found in the `content` folder
 - **Pages:** a home page, and Next.js catch all route have been provided in `src/pages`
-- **Components** at `src/components` (components can be added, or overridden from theme)
+- **Components** at `src/components` (components can be added, or overidden from theme)
 - **Styles** at `src/styles` to be customized or extended
 
 **Note:** This is the first starter but there will be others with different themes, and features — stay tuned.
@@ -90,6 +82,6 @@ Core Columnist functions have been packaged `@columnist/core` to include:
 
 Meanwhile components and styles are packaged in themes:
 
-- Separate packages e.g., `@columnist/bootstrap`
+- Seperate packages e.g., `@columnist/bootstrap`
 - defined by a style framework e.g., Bootstrap
 - and including the default components
