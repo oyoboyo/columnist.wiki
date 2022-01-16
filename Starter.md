@@ -1,3 +1,5 @@
+Columnist starter is a Next.js starter that lets creators focus on content.
+
 # Content
 
 Easily add and organize content with Columnist:
