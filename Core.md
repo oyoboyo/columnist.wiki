@@ -1,7 +1,3 @@
-Columnist Core provides common modules for Columnist apps and starters. These include, services, hooks, components, etc., all of the fun stuff we’ve tried to keep away from creators.
-
-Core does however, also expose some useful features for *page builders* and *theme customizers* (a.k.a., us web developers). Dig in:
-
 # Services
 
 Columnist Core includes a number of services to get local content in different contexts, for example:
@@ -18,34 +14,34 @@ Select services according to context, for example — creating a custom article 
 - Create a page at `src/pages/articles/[article].jsx`
 - Import services from `@columnist/core`
 - In `getStaticPaths` to get paths from `content/articles` directory to render at build time
-- In `getStaticProps`  get document from the directory (based on returned params)
+- In `getStaticProps` get document from the directory (based on returned params)
 - Pass props to the page for rendering
 
 **Example:** services for an article page
 
 ```jsx
-
 import { getAllPathsFromDir, getDocumentFromParams } from "@columnist/core";
 
-export default function ArticlePage({doc}) {
-	return (
-	<Page header="bar" >
+export default function ArticlePage({ doc }) {
+  return (
+    <Page header="bar">
       <Head>
         <title>{doc.title}</title>
         <meta name="description" content={doc.title} />
         <meta property="og:title" content={doc.title} />
         <meta property="og:description" content={doc.summary} />
       </Head>
-			<Section name="article-detail" style="column">
-				<Article content={doc} style="detail"/>
-			</Section>
-	</Page>
-	)
+      <Section name="article-detail" style="column">
+        <Article content={doc} style="detail" />
+      </Section>
+    </Page>
+  );
 }
 
 export async function getStaticPaths() {
-
-  const paths = await getAllPathsFromDir("content/articles", [{ key: "article", index: 1 }]);
+  const paths = await getAllPathsFromDir("content/articles", [
+    { key: "article", index: 1 },
+  ]);
   return { paths, fallback: false };
 }
 
@@ -64,26 +60,26 @@ Next.js requires a list of static paths for prerendering at build time.
 **Example:** service call inside `getStaticPaths`
 
 ```jsx
-const paths = getAllPathsFromDir("content/articles", [{ key: "article", index: 1 }])
+const paths = getAllPathsFromDir("content/articles", [
+  { key: "article", index: 1 },
+]);
 ```
 
 ### From directory
 
-Paths are retrieved for all content in a given directory by calling `getAllPathsFromDir` on a local path. 
+Paths are retrieved for all content in a given directory by calling `getAllPathsFromDir` on a local path.
 
 Paths are returned as an array, either:
 
 In the case of a **catch all route** where the params could be anything:
 
 ```jsx
-
 // ...inside of getStaticPaths
 
 // Get paths with directory
 const paths = getAllPathsFromDir("content/articles");
 
-console.log(paths)
-
+console.log(paths);
 ```
 
 Which returns all path params in an array, e.g.:
@@ -97,14 +93,14 @@ Which returns all path params in an array, e.g.:
 Or for, **dynamic routes** (where the route params has a known and required keys:
 
 ```jsx
-
 // ...inside of getStaticPaths
 
 // Get paths with directory and key index:
-const paths = getAllPathsFromDir("content/articles", [{ key: "article", index: 1 }])
+const paths = getAllPathsFromDir("content/articles", [
+  { key: "article", index: 1 },
+]);
 
-console.log(paths)
-
+console.log(paths);
 ```
 
 Which returns params a specific key value, e.g.:
@@ -122,7 +118,7 @@ Which returns params a specific key value, e.g.:
 | Argument | Type | Example | Description |
 | --- | --- | --- | --- |
 | directory | string | "content/articles" | Get all static path params below a given directory |
-| keyIndex | array of objects | [{ key: "article", index: 1}] | In cases where params represent keys for   dynamic page routes the key and index position (in the param array) are identified using an array of key index pairs. |
+| keyIndex | array of objects | [{ key: "article", index: 1}] | In cases where params represent keys for dynamic page routes the key and index position (in the param array) are identified using an array of key index pairs. |
 | keyIndex[param].key | string | key:”article" in src/pages/articles/[article] | The key used in the page route (to set the key in the returned paths) |
 | keyIndex[param].index | number | index: 1 in param array ["article","creating-content"] | The index position in the parameters array of the key in question (to index the value) |
 
@@ -133,7 +129,10 @@ In cases where we need everything (like an archive or home page) we can get all 
 **Example:** service call inside `getStaticProps`
 
 ```jsx
-const documents = await getAllDocumentsFromDir("content", {teaser: true, truncation: 200 });
+const documents = await getAllDocumentsFromDir("content", {
+  teaser: true,
+  truncation: 200,
+});
 ```
 
 **Arguments**
@@ -164,8 +163,8 @@ In cases (catch all routes) where an array of all params is available but the di
 
 ```jsx
 export async function getStaticProps({ params }) {
-	const doc = await getDocumentFromParams(params.all, {html: true });
-return {
+  const doc = await getDocumentFromParams(params.all, { html: true });
+  return {
     props: { doc },
   };
 }
@@ -194,7 +193,9 @@ In cases where the directory is known (dynamic routes that use a key) `getDocume
 **Example:** service call inside `getStaticProps`
 
 ```jsx
-const doc = await getDocumentFromDir(`content/articles/${params.article}`, {html: true});
+const doc = await getDocumentFromDir(`content/articles/${params.article}`, {
+  html: true,
+});
 ```
 
 **Arguments**
@@ -224,7 +225,7 @@ In cases (catch all routes) where an array of all params is available but the di
 **Example:** get collection from params:
 
 ```jsx
-	const collection = await getcollectionFromParams(params.all, {html: true });
+const collection = await getcollectionFromParams(params.all, { html: true });
 ```
 
 **Arguments**
@@ -250,7 +251,7 @@ In cases where the directory is known (dynamic routes that use a key) `getCollec
 **Example:** service call inside `getStaticProps`
 
 ```jsx
-const doc = await getDocumentFromDir("content/articles", {html: true});
+const doc = await getDocumentFromDir("content/articles", { html: true });
 ```
 
 **Arguments**
@@ -280,7 +281,7 @@ In cases (catch all routes) where an array of all params is available but the di
 **Example:** get collection from params:
 
 ```jsx
-	const collections = await getcollectionsFromParams(params.all, {html: true });
+const collections = await getcollectionsFromParams(params.all, { html: true });
 ```
 
 **Arguments**
@@ -306,9 +307,9 @@ In cases where the directory is known (dynamic routes that use a key) `getCollec
 **Example:** service call inside `getStaticProps`
 
 ```jsx
-const dir = `content/issues/${params.issue}/features/${params.feature}`
+const dir = `content/issues/${params.issue}/features/${params.feature}`;
 
-const collections = await getcollectionsFromDir(dir, {html: true });
+const collections = await getcollectionsFromDir(dir, { html: true });
 ```
 
 **Arguments**
@@ -346,37 +347,11 @@ For comparsion here is a list of all services and use cases:
 
 Here are some common content structures outlining how services might be applied:
 
-| Route | Page | Getters | From |
-| --- | --- | --- | --- |
-| [...all] | Catch all | getAllPaths
-getDocument
-getCollection
-getCollections | directory, keyIndex
-params
-params
-params |
-| articles | Articles | getDocument
-getCollection | directory
-directory |
-| articles/[article] | Article | getDocument
-getCollections | directory
-directory |
-| issues/[issue]/features | Issue features | getAllPaths
-getDocument
-getCollection | directory, keyIndex
-directory
-directory |
-| issues/[issue]/features/[feature] | Issue feature | getAllPaths
-getDocument | directory, keyIndex
-directory |
-| books/[book] | Book | getAllPaths
-getDocument
-getCollection | directory
-params
-params |
-| books/[book]/[chapter] | Book chapter | getDocument | directory
-params
-params |
+| Route    | Page      | Getters     | From |
+| -------- | --------- | ----------- | ---- |
+| [...all] | Catch all | getAllPaths |
+
+getDocument getCollection getCollections | directory, keyIndex params params params | | articles | Articles | getDocument getCollection | directory directory | | articles/[article] | Article | getDocument getCollections | directory directory | | issues/[issue]/features | Issue features | getAllPaths getDocument getCollection | directory, keyIndex directory directory | | issues/[issue]/features/[feature] | Issue feature | getAllPaths getDocument | directory, keyIndex directory | | books/[book] | Book | getAllPaths getDocument getCollection | directory params params | | books/[book]/[chapter] | Book chapter | getDocument | directory params params |
 
 # Utilities
 
@@ -391,11 +366,11 @@ Often when working with strings in a template you need to do funky things. Colum
 Capitalizes the first letter:
 
 ```jsx
-const string = "this is an example"
+const string = "this is an example";
 
 const title = capitalize(string);
 
-console.log(slug)
+console.log(slug);
 
 // Console: This is an example
 ```
@@ -405,11 +380,11 @@ console.log(slug)
 Turns a text string into a slug:
 
 ```jsx
-const title = "This is an example"
+const title = "This is an example";
 
 const slug = slugify(title);
 
-console.log(title)
+console.log(title);
 
 // Console: this-is-an-example
 ```
@@ -419,7 +394,7 @@ console.log(title)
 Makes a title from a slug:
 
 ```jsx
-const slug = "this-is-an-example"
+const slug = "this-is-an-example";
 
 const title = deslug(slug);
 
@@ -433,9 +408,9 @@ console.log(slug);
 Quantifies a piece of text to return some data points:
 
 ```jsx
-const text = "This is an example of very long text..."
+const text = "This is an example of very long text...";
 
-const {wordCount, readTime} = quantify(text);
+const { wordCount, readTime } = quantify(text);
 
 console.log(`Word count: ${wordCount}, read time: ${readTime}`);
 
@@ -447,9 +422,9 @@ console.log(`Word count: ${wordCount}, read time: ${readTime}`);
 Truncates a string (cuts it off and adds an elipsis):
 
 ```jsx
-const text = "This an example of very long text..."
+const text = "This an example of very long text...";
 
-const teaser = truncate(text,15) // Number limit
+const teaser = truncate(text, 15); // Number limit
 
 console.log(teaser);
 
@@ -464,32 +439,32 @@ The link component provides a wrapper to the default `next/link` link, extended 
 
 **Props**
 
-| Name | Type | Example | Description |
-| --- | --- | --- | --- |
-| children | element | Link text | Child nodes of the link |
-| href | string | “/about" | URL or relative path |
-| className | string | “nav-link” | CSS class name |
-| onClick | function | doThis | Function call on click event |
+| Name      | Type     | Example    | Description                  |
+| --------- | -------- | ---------- | ---------------------------- |
+| children  | element  | Link text  | Child nodes of the link      |
+| href      | string   | “/about"   | URL or relative path         |
+| className | string   | “nav-link” | CSS class name               |
+| onClick   | function | doThis     | Function call on click event |
 
 **Example:** Link in a page
 
 ```jsx
-import { Link } from "@columnist/core"
+import { Link } from "@columnist/core";
 
-function About({content}) {
-	return (
-		<Link href="/contact" className="nav-link">
-			Get in touch
-		</Link>
-	);
+function About({ content }) {
+  return (
+    <Link href="/contact" className="nav-link">
+      Get in touch
+    </Link>
+  );
 }
 ```
 
 ## Html
 
-Because Columist pages are statically rendered *sometimes* we need to `dangerouslySetInnerHTML`.
+Because Columist pages are statically rendered _sometimes_ we need to `dangerouslySetInnerHTML`.
 
-Because using `dangerouslySetInnerHTML` *feels dangerous*, we’ve created this HTML component to let us feel good living dangerously, (but only when it’s safe) for example:
+Because using `dangerouslySetInnerHTML` _feels dangerous_, we’ve created this HTML component to let us feel good living dangerously, (but only when it’s safe) for example:
 
 - Adding an embedded form to a static web page
 - Adding HTML rendered from Markdown in our docs
@@ -497,14 +472,10 @@ Because using `dangerouslySetInnerHTML` *feels dangerous*, we’ve created this 
 **Example**
 
 ```jsx
-import { Html } from "@columnist/core"
+import { Html } from "@columnist/core";
 
-function Article({doc}) {
-	return (
-		<Html>
-			{doc.html}
-		</Html>
-	);
+function Article({ doc }) {
+  return <Html>{doc.html}</Html>;
 }
 ```
 
@@ -514,13 +485,13 @@ The configuration file at `columnist.config.js` handles various site constants f
 
 **Constants**
 
-| Const | e.g., |
-| --- | --- |
-| brand | name, tagline, logo, etc. |
-| head | GoogleAnalytics |
-| header | options, cta, menu, etc. |
-| footer | social, menu |
-| home | limit |
+| Const  | e.g.,                     |
+| ------ | ------------------------- |
+| brand  | name, tagline, logo, etc. |
+| head   | GoogleAnalytics           |
+| header | options, cta, menu, etc.  |
+| footer | social, menu              |
+| home   | limit                     |
 
 **How it works**
 
