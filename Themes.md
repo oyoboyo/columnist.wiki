@@ -33,10 +33,7 @@ To customize styles:
 - Override framework variables (e.g., *[Theming Bootstrap](https://getbootstrap.com/docs/4.0/getting-started/theming/)*) by editing `src/styles/custom.scss`
 - Create additional SCSS files and import them into `src/styles/index.scss`
 
-<aside>
-👉 **Note:** the more you override components, or add styles the more you bias your app (or the starter) towards a given style system (like Bootstrap). Are you cool with that? Proceed. Should you aim to change themes, however, keep in mind your technical debt.
-
-</aside>
+👉  **Note:** the more you override components, or add styles the more you bias your app (or the starter) towards a given style system (like Bootstrap). Are you cool with that? Proceed. Should you aim to change themes, however, keep in mind your technical debt.
 
 # Bootstrap
 
