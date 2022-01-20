@@ -1,4 +1,4 @@
-Columnist uses this workspace for local development of common features (e.g., themes, packages) as well as local development of Columnist apps and starters.
+Columnist uses the [workspace](https://github.com/oyoboyo/columnist-workspace) for local development of common features (e.g., themes, packages) as well as local development of Columnist apps and starters.
 
 The Columnist workspace in *kind of* a monorepo. At the moment you'll find:
 
