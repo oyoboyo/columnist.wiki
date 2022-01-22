@@ -1,11 +1,13 @@
+# Workspace
+
 Columnist uses [the workspace](https://github.com/oyoboyo/columnist-workspace) for local development of common features (e.g., themes, packages) as well as local development of Columnist apps and starters.
 
-The Columnist workspace in *kind of* a monorepo. At the moment you'll find:
+The Columnist workspace in _kind of_ a monorepo. At the moment you'll find:
 
 - Columnist Core at `./packages/core`
 - Columnist Bootstrap at `./themes/bootstrap`
 
-And apps and starters can be developed in `./apps` and `./starters` (which are ignored by Git as these projects have their own repositories (again — *kind of a monorepo*).
+And apps and starters can be developed in `./apps` and `./starters` (which are ignored by Git as these projects have their own repositories (again — _kind of a monorepo_).
 
 # **Getting started**
 
@@ -35,4 +37,23 @@ To develop with the workspaces:
 
 ## Publishing
 
-Public NPM packages are published via `npm-publish` leveraging the workspaces ([see documentation](https://docs.npmjs.com/cli/v8/commands/npm-publish)).
+Packages are managed via NPM leveraging the workspaces feature ([see documentation](https://docs.npmjs.com/cli/v8/commands/npm-publish)).
+
+To publish:
+
+### Increment version
+
+Use `npm versions` to numbers for all workspaces e.g.:
+
+```
+npm version v0.1.4 --workspaces
+```
+
+# Publish workspaces
+
+Use `npm publish` to publish all workspaces e.g.:
+
+
+```
+npm publish --workspaces
+```
