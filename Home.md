@@ -15,16 +15,10 @@ Getting started is simple:
 
 ## Setup
 
-Create Next app:
+Create Next app with starter:
 
 ```markdown
-npx create-next-app --example columnist --example-path starter
-```
-
-From the directory, Install dependencies:
-
-```markdown
-npm install
+npx create-next-app --example https://github.com/oyoboyo/columnist/tree/workspace/starters/starter
 ```
 
 Run the project locally:
