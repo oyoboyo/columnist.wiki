@@ -15,7 +15,7 @@ Getting started is simple:
 
 ## Setup
 
-Create Next app with starter:
+Create Next.js app with starter:
 
 ```markdown
 npx create-next-app --example https://github.com/oyoboyo/columnist/tree/workspace/starters/starter
