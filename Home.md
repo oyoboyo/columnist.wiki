@@ -3,6 +3,7 @@
 Far from just another blog starter, Columnist was designed for creators. Building on the exceptional DX of Next.js, the starter offers scalability and ease of use for writers and their readers.
 
 # Index
+
 - [Starter](https://github.com/oyoboyo/columnist/wiki/Starter)
 - [Core](https://github.com/oyoboyo/columnist/wiki/Core)
 - [Themes](https://github.com/oyoboyo/columnist/wiki/Themes)
@@ -14,10 +15,10 @@ Getting started is simple:
 
 ## Setup
 
-Clone the repository:
+Create Next app:
 
 ```markdown
-Git clone git@github.com:oyoboyo/columnist.git
+npx create-next-app --example columnist --example-path starter
 ```
 
 From the directory, Install dependencies:
