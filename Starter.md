@@ -238,8 +238,7 @@ The header can be configured in `columnist.config.js` in the `header` constant:
 - "https://www.oyoboyo.com" | Relative path or URL |
 | menu | array |  | Array of menu items |
 | menu[item].title | string | “Articles" | Menu item title |
-| menu[item].url | string | - “/articles"
-- "https://www.oyoboyo.com" | Relative path or URL |
+| menu[item].url | string | “/articles", "https://www.oyoboyo.com" | Relative path or URL |
 
 ### Footer
 
@@ -258,7 +257,7 @@ The footer can be configured `columnist.config.js` in the `footer` constant, as 
 | menu | array |  | Array of menu items |
 | menu[item].title | string | “Articles" | Menu item title |
 | menu[item].url | string | - “/articles"
-- "https://www.oyoboyo.com" | Relative path or URL |
+| "https://www.oyoboyo.com" | Relative path or URL |
 
 ## Section
 
