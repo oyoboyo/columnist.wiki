@@ -349,9 +349,7 @@ Here are some common content structures outlining how services might be applied:
 
 | Route    | Page      | Getters     | From |
 | -------- | --------- | ----------- | ---- |
-| [...all] | Catch all | getAllPaths |
-
-getDocument getCollection getCollections | directory, keyIndex params params params | | articles | Articles | getDocument getCollection | directory directory | | articles/[article] | Article | getDocument getCollections | directory directory | | issues/[issue]/features | Issue features | getAllPaths getDocument getCollection | directory, keyIndex directory directory | | issues/[issue]/features/[feature] | Issue feature | getAllPaths getDocument | directory, keyIndex directory | | books/[book] | Book | getAllPaths getDocument getCollection | directory params params | | books/[book]/[chapter] | Book chapter | getDocument | directory params params |
+| [...all] | Catch all | getAllPaths | getDocument getCollection getCollections | directory, keyIndex params params params | | articles | Articles | getDocument getCollection | directory directory | | articles/[article] | Article | getDocument getCollections | directory directory | | issues/[issue]/features | Issue features | getAllPaths getDocument getCollection | directory, keyIndex directory directory | | issues/[issue]/features/[feature] | Issue feature | getAllPaths getDocument | directory, keyIndex directory | | books/[book] | Book | getAllPaths getDocument getCollection | directory params params | | books/[book]/[chapter] | Book chapter | getDocument | directory params params |
 
 # Utilities
 
