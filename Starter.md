@@ -9,7 +9,7 @@ Easily add and organize content with Columnist:
 - Nest folders to build structure e.g., `content/books/[title]/chapters`
 - Content appears on your site, at a route matching the folder structure
 
-Columnist has been designed to be inuitive (really, just add content), but as you dig in to the stater there are some core abstractions to note:
+Columnist has been designed to be intuitive (really, just add content), but as you dig in to the stater there are some core abstractions to note:
 
 ## Documents
 
@@ -271,11 +271,7 @@ The section component takes the following properties:
 | --- | --- | --- | --- |
 | name | string | “articles” | Added as a class (lowercase) |
 | title | string | “Articles” | Added as a heading |
-| style | string | a. “column"
-b. “narrow"
-c. “wide" | a. Good for text and lists (default)
-b. Good for simple block forms
-c. Good for large feature areas |
+| style | string | a. “column", b. “narrow", c. “wide" | a. Good for text and lists (default), b. Good for simple block forms, c. Good for large feature areas |
 
 ## Article
 
@@ -288,9 +284,7 @@ The article component takes the following properties:
 | Property | Type | Example | Descriptions |
 | --- | --- | --- | --- |
 | content | object | See below | Takes a doc object, and renders an article |
-| style | string | a. “teaser”
-b. ”detail” | a. Teases the article, for use in a list
-b. Renders the article in detail |
+| style | string | a. “teaser”, b. ”detail” | a. Teases the article, for use in a list, b. Renders the article in detail |
 
 **Example:** doc object (as processed from Markdown)
 
