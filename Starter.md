@@ -234,8 +234,7 @@ The header can be configured in `columnist.config.js` in the `header` constant:
 | options.cta | boolean | true, false | Display call to action? |
 | cta | object |  | Call to action |
 | cta.button | string | “Subscribe" | Button text |
-| cta.url | string | - “/subscribe"
-- "https://www.oyoboyo.com" | Relative path or URL |
+| cta.url | string | “/subscribe", "https://www.oyoboyo.com" | Relative path or URL |
 | menu | array |  | Array of menu items |
 | menu[item].title | string | “Articles" | Menu item title |
 | menu[item].url | string | “/articles", "https://www.oyoboyo.com" | Relative path or URL |
